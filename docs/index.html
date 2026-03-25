@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AnyConvert Browser</title>
+  <meta name="description" content="Convert images, audio, video, and subtitle files directly in your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AnyConvert in the browser</p>
+        <h1>Drop a file. Pick a format. Convert it locally.</h1>
+        <p class="lede">
+          This web version runs client-side with WebAssembly. Your file stays in the browser session while AnyConvert converts
+          common image, audio, video, and subtitle formats.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#converter">Open Converter</a>
+          <a class="button secondary" href="./">Local App Shell</a>
+        </div>
+      </div>
+
+      <div class="hero-card status-card">
+        <div class="card-topline">
+          <span class="dot"></span>
+          <span id="engine-state">FFmpeg engine not loaded</span>
+        </div>
+        <dl class="status-grid">
+          <div>
+            <dt>Runtime</dt>
+            <dd>ffmpeg.wasm</dd>
+          </div>
+          <div>
+            <dt>Execution</dt>
+            <dd>Client-side</dd>
+          </div>
+          <div>
+            <dt>Best For</dt>
+            <dd>Images, audio, video, subtitles</dd>
+          </div>
+          <div>
+            <dt>Tradeoff</dt>
+            <dd>Large files can be slow</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <main>
+      <section class="converter" id="converter">
+        <div class="panel panel-strong drop-panel">
+          <p class="section-tag">Converter</p>
+          <h2>Browser Converter</h2>
+          <label class="dropzone" id="dropzone">
+            <input id="file-input" type="file" hidden>
+            <span class="drop-kicker">Drag and drop a file here</span>
+            <span class="drop-copy">or click to choose one from disk</span>
+          </label>
+
+          <div class="file-summary" id="file-summary" hidden>
+            <div>
+              <p class="mini-label">Selected file</p>
+              <p class="file-name" id="file-name">-</p>
+            </div>
+            <div>
+              <p class="mini-label">Detected type</p>
+              <p class="file-meta" id="file-type">-</p>
+            </div>
+            <div>
+              <p class="mini-label">Size</p>
+              <p class="file-meta" id="file-size">-</p>
+            </div>
+          </div>
+
+          <div class="controls">
+            <label class="control">
+              <span>Output format</span>
+              <select id="format-select" disabled>
+                <option value="">Choose a file first</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Preset</span>
+              <select id="preset-select" disabled>
+                <option value="default">Default</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="button primary button-fill" id="convert-button" disabled>Convert</button>
+            <a class="button secondary button-fill" id="download-link" hidden download>Download output</a>
+          </div>
+        </div>
+
+        <div class="panel log-panel">
+          <p class="section-tag">Session</p>
+          <h2>Status and Output</h2>
+          <div class="progress-shell" aria-hidden="true">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+          <p class="log-headline" id="status-line">Pick a file to begin.</p>
+          <pre class="log-output" id="log-output"></pre>
+        </div>
+      </section>
+
+      <section class="feature-grid">
+        <article class="panel">
+          <p class="section-tag">Supported</p>
+          <h2>Media-first coverage</h2>
+          <p>Images like JPG, PNG, WebP, GIF, BMP, TIFF, and SVG. Audio like MP3, WAV, FLAC, OGG, AAC, and M4A. Video like MP4, WebM, MOV, MKV, and GIF output.</p>
+        </article>
+
+        <article class="panel">
+          <p class="section-tag">Limits</p>
+          <h2>Not literally every format</h2>
+          <p>Browser-only conversion is realistic for many media formats, not every proprietary document type. This version focuses on the formats a static client-side app can handle well.</p>
+        </article>
+
+        <article class="panel">
+          <p class="section-tag">Privacy</p>
+          <h2>No upload required</h2>
+          <p>Files stay in memory inside the browser tab unless you choose to download the converted result. There is no server-side processing in this GitHub Pages app.</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
